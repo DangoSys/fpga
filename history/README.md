@@ -1,7 +1,9 @@
 # FPGA 适配阶段与历史版本
 
 阶段按硬件/系统方案划分；验证批次和接口修复归入对应阶段，不另算一个阶段。
-当前开发与使用入口是 [Toy/Linux 平台](../platforms/arty-a7-toy/README.md)。
+新版开发入口是 [Device FPGA](../platforms/device/README.md)，上板复现使用 [A7 Toy/Linux 平台](../platforms/arty-a7-toy/README.md)。
+独立于 A7 三阶段的 [旧 K7 P2E 示例](legacy-k7-p2e/README.md) 对应子模块 `b42a30d`，
+只供查阅旧 `DigitalTop` 流程。该脚本缺少板级约束，勿用于生成下载文件。
 
 | 阶段 | 方案与演进 | 内部分类 | 状态 |
 |---|---|---|---|

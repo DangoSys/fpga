@@ -1,0 +1,37 @@
+name: Device FPGA source compatibility
+
+on:
+  pull_request:
+    paths:
+      - 'platforms/device/**'
+      - 'platforms/xc7k160t/**'
+      - 'thirdparty/buckyball'
+      - '.github/workflows/device.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'platforms/device/**'
+      - 'platforms/xc7k160t/**'
+      - 'thirdparty/buckyball'
+      - '.github/workflows/device.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Check FPGA overlay against the pinned device sources
+        run: |
+          git -C thirdparty/buckyball apply --check "$PWD/platforms/device/console.patch"
+          for dev in toy pebble; do
+            test -f "thirdparty/buckyball/examples/designs/$dev/devices/$dev/configs/${dev^}DefaultConfig.toml"
+          done
+          for script in platforms/device/*.sh; do bash -n "$script"; done
+          python3 -m compileall -q platforms/device

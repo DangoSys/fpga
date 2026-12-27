@@ -1,0 +1,30 @@
+{
+  "device": "toy",
+  "design_pb_sha256": "dcef1a1b12647cf56c5b51bd778a9a15cd5763722bc4efef9b9f6080404daefc",
+  "same_files_including_headers": 256,
+  "changed": [
+    "Controller.sv",
+    "DeviceTop.sv",
+    "SystemControl.sv",
+    "Trace_2.sv",
+    "extern_modules.sv"
+  ],
+  "removed": [
+    "BBSimDRAM.v",
+    "BBSimHarness.sv",
+    "BdbClkDPI.v",
+    "SCUReadDPI.v",
+    "SCUWriteDPI.v",
+    "SimSoc.sv",
+    "TraceDPI.v"
+  ],
+  "added": [
+    "FpgaTop.sv"
+  ],
+  "sha256": {
+    "FpgaTop.sv": "2a057138a8f47e503604d45a4bb298858f91cc3e32927fd290a216158026f8a6",
+    "BootRomLines.sv": "f8a19f9ab769e96d0147b62f6f38a0a645c2c02e41d1d018e189eef775e824b8",
+    "GemminiBall.sv": "3f143e5e247e3733ad7b90cdeabd73e1793a952f0982baef64577ce236ee1438",
+    "PE.sv": "7001806c5047f247da5c044b4856a390ecd7c2f74e6f4a62fd1c0d4cd12d43f5"
+  }
+}

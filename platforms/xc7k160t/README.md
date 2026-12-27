@@ -1,27 +1,13 @@
-# xc7k160t Platform
+# Kintex-7 综合入口
 
-Vivado build flow for mapping buckyball (`DigitalTop`, config
-`sims.p2e.P2EPebbleLinuxConfig`) onto the Xilinx Kintex-7 **xc7k160tffg676-2**.
+此入口将器件固定为 `xc7k160tffg676-2`，其余流程共用 [Device FPGA](../device/README.md)。
+先按该指南生成新版 Toy 或 Pebble 的 RTL，然后从本目录运行以下命令。
+`RTL` 指向含有 `FpgaTop.sv` 和 `filelist.f` 的目录。
 
-## Contents
+```bash
+vivado -mode batch -source build.tcl -tclargs "$RTL" "$HOME/k7-rtl" 10 rtl
+vivado -mode batch -source build.tcl -tclargs "$RTL" "$HOME/k7-synth" 10 synth
+```
 
-| File | Purpose |
-|---|---|
-| `build.tcl` | Batch flow: synthesis → place & route → bitstream, plus utilization / timing / power reports |
-| `dpi_stubs.sv` | Synthesis stubs for Verilator-only DPI trace modules (`CTraceDPI`, `ITraceDPI`, …) and `plusarg_reader` |
-
-## Prerequisites
-
-- Vivado (tested with **2024.1**)
-- The buckyball submodule fetched: `git submodule update --init`
-- Generated RTL at `thirdparty/buckyball/arch/build/sims.p2e.P2EPebbleLinuxConfig/`.
-  Generate it first (from the buckyball repo root):
-
-  ```bash
-  cd fpga/thirdarty/buckyball
-  nix develop
-  bbdev bebop-p2e --verilog "--config sims.p2e.P2EPebbleLinuxConfig"
-  cd ..
-  cd ..
-  cd platforms/xc7k160t
-  vivado -mode batch -source build.tcl
+10 ns 仅用作综合目标。尚未验证 K7 容量、时序、DDR 或引脚，也没有生成位流。
+早期 `DigitalTop` 脚本和仿真桩见 [P2E 归档](../../history/legacy-k7-p2e/README.md)。

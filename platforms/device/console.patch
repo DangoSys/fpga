@@ -1,0 +1,214 @@
+diff --git a/arch/src/main/scala/device/dlink/basedevice.scala b/arch/src/main/scala/device/dlink/basedevice.scala
+index aba0189..b469020 100644
+--- a/arch/src/main/scala/device/dlink/basedevice.scala
++++ b/arch/src/main/scala/device/dlink/basedevice.scala
+@@ -5,6 +5,12 @@ import framework.generic.bus.axi4.{Params => ModuleParam}
+ import chisel3._
+ import chisel3.experimental.hierarchy.{instantiable, public}
+ 
++class FpgaConsole extends Bundle {
++  val tx = chisel3.util.Decoupled(UInt(8.W))
++  val rx = Flipped(chisel3.util.Decoupled(UInt(8.W)))
++  val exit = chisel3.util.Valid(UInt(32.W))
++}
++
+ trait HasDLink { def dlink: DLinkIO }
+ 
+ @instantiable
+@@ -13,4 +19,7 @@ abstract class BaseDevice(b: ModuleParam) extends Module with HasDLink {
+ 
+   @public
+   val dlink = IO(new DLinkIO(b))
++
++  @public
++  val console = IO(new FpgaConsole)
+ }
+diff --git a/arch/src/main/scala/device/peripherals/Controller.scala b/arch/src/main/scala/device/peripherals/Controller.scala
+index 159cc2b..3d08c1d 100644
+--- a/arch/src/main/scala/device/peripherals/Controller.scala
++++ b/arch/src/main/scala/device/peripherals/Controller.scala
+@@ -50,6 +50,7 @@ class Controller(device: DeviceParam, ap: axi4.Params, cp: AccessParams) extends
+   val io = IO(new Bundle {
+     val axi               = Flipped(new axi4.Port(ap))
+     val hardwareInterrupt = new HardwareInterrupt(device.plic)
++    val console = new framework.device.dlink.FpgaConsole
+   })
+ 
+   require(ap.dataBits >= 64 && cp.tagBits >= ap.idBits)
+@@ -136,6 +137,7 @@ class Controller(device: DeviceParam, ap: axi4.Params, cp: AccessParams) extends
+   val plic:  Instance[Plic]          = Instantiate(new Plic(device.plic))
+   val scu:   Instance[SystemControl] = Instantiate(new SystemControl(device.scu, cp))
+   val trace: Instance[Trace]         = Instantiate(new Trace(device.trace))
++  io.console <> scu.io.console
+   plic.io.sources := io.hardwareInterrupt.sources
+   for (i <- hartIds.indices) {
+     io.hardwareInterrupt.harts(i).timer              := clint.io.mtip(i)
+diff --git a/arch/src/main/scala/device/peripherals/scu/SystemControl.scala b/arch/src/main/scala/device/peripherals/scu/SystemControl.scala
+index 62da9e1..2bc5b2c 100644
+--- a/arch/src/main/scala/device/peripherals/scu/SystemControl.scala
++++ b/arch/src/main/scala/device/peripherals/scu/SystemControl.scala
+@@ -6,7 +6,7 @@ import framework.generic.contract.memory.access.UncachedResponse
+ 
+ import chisel3._
+ import framework.device.peripherals.scu.configs.SCUParams
+-import chisel3.experimental.hierarchy.{instantiable, public, Instance, Instantiate}
++import chisel3.experimental.hierarchy.{instantiable, public}
+ import chisel3.util._
+ 
+ /**
+@@ -22,19 +22,17 @@ class SystemControl(params: SCUParams, p: AccessParams) extends Module {
+   val io = IO(new Bundle {
+     val request  = Flipped(Decoupled(new UncachedRequest(p)))
+     val response = Decoupled(new UncachedResponse(p))
++    val console  = new framework.device.dlink.FpgaConsole
+   })
+ 
+   val request  = io.request
+   val response = io.response
+-  val write: Instance[SCUWriteDPI] = Instantiate(new SCUWriteDPI)
+-  val read:  Instance[SCUReadDPI]  = Instantiate(new SCUReadDPI)
+   val ready = RegInit(VecInit(Seq.fill(params.maxHarts)(0.U(8.W))))
+ 
+   val pending = RegInit(false.B)
+   val tag     = Reg(UInt(p.tagBits.W))
+   val error   = Reg(Bool())
+   val data    = Reg(UInt(64.W))
+-  val status  = Reg(Bool())
+ 
+   val offset     = request.bits.addr - params.baseAddress.U
+   val hart       = offset(31, strideBits)
+@@ -50,35 +48,33 @@ class SystemControl(params: SCUParams, p: AccessParams) extends Module {
+   val uartSt     = inside && register === 0x20005.U && !wr
+   val readyReg   = inside && register === 0x20006.U
+ 
+-  write.io.clock        := clock
+-  write.io.reset        := reset.asBool
+-  write.io.exit_hart_id := hart
+-  write.io.exit_valid   := fire && exit
+-  write.io.exit_code    := request.bits.data(31, 0)
+-  write.io.uart_hart_id := hart
+-  write.io.uart_valid   := fire && uartTx
+-  write.io.uart_data    := request.bits.data(7, 0)
++  // The external endpoint holds RX valid and data until the CPU consumes the byte.
++  val port = io.console
++  val active = !pending && !reset.asBool
++  port.tx.valid   := active && request.valid && uartTx
++  port.tx.bits    := request.bits.data(7, 0)
++  request.ready   := active && (!uartTx || port.tx.ready)
++  port.rx.ready   := fire && uartRx
++  port.exit.valid := fire && exit
++  port.exit.bits  := request.bits.data(31, 0)
+ 
+-  // The DPI samples on this edge; status reads answer with the fresh sample next cycle.
+-  read.io.clock   := clock
+-  read.io.reset   := reset.asBool
+-  read.io.hart_id := hart
+-  read.io.enable  := fire && (uartRx || uartSt)
+-  read.io.pop     := fire && uartRx
+-
+-  request.ready := !pending
++  // Snapshot the byte and status at acceptance, even if the response stalls.
++  val status = Cat(Fill(2, port.tx.ready), 0.U(4.W), port.rx.valid)
+   when(fire) {
+-    pending                                := true.B
+-    tag                                    := request.bits.tag
+-    error                                  := !(exit || uartTx || uartRx || uartSt || readyReg)
+-    status                                 := uartSt
+-    data                                   := Mux(uartRx, read.io.rx_data, Mux(readyReg && !wr, ready(readyIndex), 0.U))
++    pending := true.B
++    tag     := request.bits.tag
++    error   := !(exit || uartTx || uartRx || uartSt || readyReg)
++    data    := MuxCase(0.U, Seq(
++      (uartRx && port.rx.valid) -> port.rx.bits,
++      uartSt -> status,
++      (readyReg && !wr) -> ready(readyIndex)
++    ))
+     when(readyReg && wr)(ready(readyIndex) := request.bits.data(7, 0))
+   }
+ 
+   response.valid              := pending
+   response.bits.tag           := tag
+   response.bits.error         := error
+-  response.bits.data          := Mux(status, "h60".U | read.io.rx_valid.asUInt, data)
++  response.bits.data          := data
+   when(response.fire)(pending := false.B)
+ }
+diff --git a/arch/src/main/scala/device/peripherals/trace/Trace.scala b/arch/src/main/scala/device/peripherals/trace/Trace.scala
+index 5cd74e7..dc5dfe3 100644
+--- a/arch/src/main/scala/device/peripherals/trace/Trace.scala
++++ b/arch/src/main/scala/device/peripherals/trace/Trace.scala
+@@ -15,7 +15,6 @@ class Trace(p: TraceParams) extends Module {
+     val port = new DevicePort
+   })
+ 
+-  val sink     = Instantiate(new TraceDPI)
+   val access   = io.port.access.bits
+   val offset   = access.addr - p.base.U
+   val register = offset(log2Ceil(p.stride) - 1, 0)
+@@ -23,12 +22,7 @@ class Trace(p: TraceParams) extends Module {
+     access.write && access.size === 3.U && register <= 88.U && register(2, 0) === 0.U
+   io.port.read    := 0.U
+   io.port.error   := !valid
+-  sink.io.clock   := clock
+-  sink.io.reset   := reset.asBool
+-  sink.io.enable  := io.port.access.valid && valid
+-  sink.io.channel := offset >> log2Ceil(p.stride)
+-  sink.io.word    := register >> 3
+-  sink.io.data    := access.data
++  // FPGA: keep address and access checks, omit the simulator event sink.
+ }
+ 
+ @instantiable
+diff --git a/arch/src/main/scala/device/sims/verilator/TargetConfig.scala b/arch/src/main/scala/device/sims/verilator/TargetConfig.scala
+index 6f431e4..d5f3871 100644
+--- a/arch/src/main/scala/device/sims/verilator/TargetConfig.scala
++++ b/arch/src/main/scala/device/sims/verilator/TargetConfig.scala
+@@ -3,6 +3,15 @@ package framework.device.sims.verilator
+ import _root_.circt.stage.ChiselStage
+ import framework.device.sims.soc.SystemTarget
+ 
++class FpgaTop(target: SystemTarget) extends chisel3.Module {
++  import chisel3._
++  val device = target.instantiate(target.b)
++  val ddr = IO(new framework.generic.bus.axi4.Port(target.b.device.ddr.port))
++  val console = IO(new framework.device.dlink.FpgaConsole)
++  ddr <> device.dlink.axi
++  console <> device.console
++}
++
+ /** The design owns configuration decoding and concrete component types. */
+ object Elaborate {
+ 
+@@ -19,7 +28,7 @@ object Elaborate {
+ 
+   def emit(target: SystemTarget, directory: String, firtoolOpts: Array[String]): Unit = {
+     ChiselStage.emitSystemVerilogFile(
+-      new SystemHarness(target.b, target),
++      new FpgaTop(target),
+       args = Array("--target-dir", directory, "--split-verilog", "--firtool-binary-path", "firtool"),
+       firtoolOpts = firtoolOpts
+     )
+diff --git a/examples/designs/pebble/devices/pebble/arch/DeviceTop.scala b/examples/designs/pebble/devices/pebble/arch/DeviceTop.scala
+index 1687f08..29561e9 100644
+--- a/examples/designs/pebble/devices/pebble/arch/DeviceTop.scala
++++ b/examples/designs/pebble/devices/pebble/arch/DeviceTop.scala
+@@ -43,6 +43,7 @@ class DeviceTop(b: GlobalConfig, design: Design) extends BaseDevice(b.device.ddr
+     devicep.ddr.axi
+   ))
+ 
++  console <> peripherals.io.console
+   peripheralBus.io.in <> bus.uncached
+   peripherals.io.axi <> peripheralBus.io.matched
+   bus.external <> peripheralBus.io.other
+diff --git a/examples/designs/toy/devices/toy/arch/DeviceTop.scala b/examples/designs/toy/devices/toy/arch/DeviceTop.scala
+index 8772d00..9cd4af4 100644
+--- a/examples/designs/toy/devices/toy/arch/DeviceTop.scala
++++ b/examples/designs/toy/devices/toy/arch/DeviceTop.scala
+@@ -42,6 +42,7 @@ class DeviceTop(b: GlobalConfig, design: Design) extends BaseDevice(b.device.ddr
+     deviceParam.ddr.axi
+   ))
+ 
++  console <> peripherals.io.console
+   peripheralBus.io.in <> bus.uncached
+   peripherals.io.axi <> peripheralBus.io.matched
+   bus.external <> peripheralBus.io.other
