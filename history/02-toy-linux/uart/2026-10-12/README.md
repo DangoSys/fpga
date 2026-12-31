@@ -47,8 +47,8 @@ checks the fault and prints PASS; that trace is expected.
 
 ## Repeat programming and boot
 
-Use [`../../program.tcl`](../../program.tcl), which resolves and delegates to
-[`../../board/program_arty.tcl`](../../board/program_arty.tcl). From any directory:
+Use [`program.tcl`](../linux-gemmini/2026-10-12/sources/program.tcl), which resolves and delegates to
+[`board/program_arty.tcl`](../linux-gemmini/2026-10-12/sources/board/program_arty.tcl). From any directory:
 
 ```bash
 vivado -mode batch -source /absolute/path/to/platforms/arty-a7-toy/program.tcl \

@@ -1,4 +1,4 @@
-"""只在 build 中注入 RTL 错误，核验 AXI 用例的检错能力；不改生产源码。"""
+"""Inject RTL faults under build only to check AXI test sensitivity. Leave production sources untouched."""
 
 import hashlib
 import json

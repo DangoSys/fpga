@@ -2,8 +2,8 @@
 
 Measured with Vivado 2024.1 on `xc7a100tcsg324-1`, using the exact Chisel core
 hash `4c6aacf64660bbbf14b1114e8d5e4439d6a4e1427aaf1f681c6a4f618f2d2779`.
-Read [the preserved detailed report](evidence/2026-10-11/BOARD_REPORT.md) and
-[machine record](evidence/2026-10-11/BOARD_RESULT.json) for provenance and scope.
+Read [the preserved detailed report](../2026-10-11/BOARD_REPORT.md) and
+[machine record](../2026-10-11/BOARD_RESULT.json) for provenance and scope.
 
 | Complete routed board | Result |
 |---|---:|
@@ -54,7 +54,7 @@ payload exactly match the hashes above. AXI/SCU/loader tests and Python/Bash
 syntax checks pass. Pinned dependency exports and the already built Linux image
 were reused; the kernel was not rebuilt in this packaging check. The explicit
 `sha256` manifest schema exports all 336 Git blobs correctly. See
-`evidence/2026-10-11/PACKAGE_PREFLIGHT.json`.
+`../2026-10-11/PACKAGE_PREFLIGHT.json`.
 
 The source digest of upstream `TokenManager.scala` previously matched a generic
 API-key heuristic. The manifest now labels each digest with a `sha256` field;
@@ -63,7 +63,7 @@ reports no leaks in the staged PR; no ignore rule or scanner waiver was added.
 
 ## Physical hardware check: 2026-10-12
 
-[The original hardware record](evidence/2026-10-12/README.md) adds evidence from
+[The original hardware record](../2026-10-12/README.md) adds evidence from
 the connected Arty A7-100T; the October 11 records remain unchanged.
 
 - Vivado 2025.1 JTAG programming succeeds on XC7A100T, startup status HIGH.
@@ -77,8 +77,7 @@ the connected Arty A7-100T; the October 11 records remain unchanged.
   MemTotal is 245,784 KiB. Transport restores the original 16 ms FTDI latency.
 
 PCB revision remains unknown; this exact official E.0 MIG image works on the
-connected board. 该首次启动记录不包含 Gemmini 实物回归，后续覆盖见下方新增章节。
-FP16/FP32 全面检查、全 256 MiB DDR 扫描、长期稳定性和功耗仍未验证。
+connected board. That first boot excluded the Gemmini hardware regression covered below. Comprehensive FP16/FP32 tests, a full 256 MiB DDR scan, long-term stability and power measurements remained pending.
 This first run used volatile SRAM and did not write Flash.
 Treat the result as successful first bring-up, not full hardware release.
 
@@ -97,7 +96,7 @@ implementation checks rather than inheriting these measured results.
 
 ## Persistent Flash target: 2026-10-12
 
-The [separate Flash archive](evidence/2026-10-12/flash/README.md) binds the new
+The [separate Flash archive](../../flash/2026-10-12/README.md) binds the new
 implementation to its exact input sources and keeps the earlier records intact.
 It adds a synchronous boot ROM and SPI reader, preserving the CPU, MMU, FPU,
 Gemmini and original Linux payload. Routed use is 53,944 LUTs, 15,618 Slice sites,
@@ -112,14 +111,8 @@ five Linux checks with exit status 0. Runtime DDR/initramfs changes still vanish
 on reset; the stored startup image persists. Hardware Gemmini qualification and
 the other acceptance limits above remain pending.
 
-## Linux/Gemmini 实物回归：2026-10-12
+## Linux/Gemmini hardware regression on 2026-10-12
 
-后续的新标准软件镜像完成 25,797,640 字节 DDR 完整读回（806.172 秒）、Linux 启动，
-板上 15 个程序摘要与构建记录一致。五项系统检查、原 13 项 Gemmini 测试及新增
-16 项 OS/WS 矩阵对照均通过；最终运行器和 watchdog 回收检查也通过。
-实际用例未超时；单独构造的 1 秒 watchdog 超时按预期返回 137。
+The updated standard image passed full readback of 25,797,640 DDR bytes in 806.172 seconds and booted Linux. All 15 installed digests matched the build record. Five system checks, 13 original Gemmini tests and 16 OS/WS comparisons passed. The final runner and watchdog cleanup checks passed. No workload timed out. The separate one-second timeout test returned 137 as expected.
 
-本轮使用相同已验证 UART 位流，没有增加或裁剪 RTL，也未改 Flash。
-上述两个历史归档的测试范围保持原样；本轮原始测试日志、精确来源及
-毫秒级计算计时见 [中文报告](evidence/2026-10-12/linux-gemmini/REPORT.md)。
-多数小矩阵端到端路径比朴素 CPU 参考更慢；完整模型及其他未覆盖项目仍待验证。
+This run reused the verified UART bitstream without RTL or Flash changes. The two previous archives retain their original scope. See the [hardware report](../linux-gemmini/2026-10-12/REPORT.md) for provenance, logs and timings in milliseconds. Most small matrices took longer end to end than the naive CPU reference. Full models and other uncovered cases remain pending.

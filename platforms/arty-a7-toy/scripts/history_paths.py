@@ -1,4 +1,4 @@
-"""按阶段索引定位旧证据；原报告中的逻辑路径保留原文。"""
+"""Resolve historical evidence through the stage index while retaining logical paths in the original reports."""
 
 import json
 from pathlib import Path

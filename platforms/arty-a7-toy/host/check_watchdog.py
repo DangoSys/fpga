@@ -1,4 +1,4 @@
-"""在已启动的 Linux 控制台验证正常退出、非零退出、超时及 watcher 回收。"""
+"""Check normal exit, nonzero exit, timeout and watcher cleanup on a running Linux console."""
 
 import argparse
 import json

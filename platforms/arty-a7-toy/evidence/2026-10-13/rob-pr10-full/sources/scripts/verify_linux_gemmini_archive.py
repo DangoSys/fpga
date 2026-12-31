@@ -1,4 +1,4 @@
-"""离线核验本次实物归档的文件、输入、DDR/启动片段和超时保护证据。"""
+"""Verify archived files, inputs, DDR and boot excerpts, and timeout evidence offline."""
 
 import hashlib
 import json

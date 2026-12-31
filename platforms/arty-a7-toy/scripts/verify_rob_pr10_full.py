@@ -1,4 +1,4 @@
-"""离线核验本轮完整实现/RTL 档案，可另传位流检查实际摘要；不访问硬件。"""
+"""Verify the full implementation and RTL archive offline. Optionally check the digest of a supplied bitstream."""
 
 import argparse
 import hashlib

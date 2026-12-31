@@ -1,4 +1,4 @@
-"""以独立候选记录执行同一整板流程；不继承旧位流的资格结论。"""
+"""Run the same board flow with an independent candidate record and separate qualification."""
 
 import argparse
 from datetime import datetime

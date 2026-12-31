@@ -1,4 +1,4 @@
-"""真实 CPU→SCU 错误响应回归；记录异常行为，不把总线错误等同于同步 trap。"""
+"""Exercise real CPU-to-SCU error responses. Record exceptions separately from bus errors and synchronous traps."""
 
 import argparse
 import hashlib

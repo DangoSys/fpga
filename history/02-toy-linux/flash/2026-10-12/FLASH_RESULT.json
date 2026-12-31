@@ -18,7 +18,7 @@
   "routing_errors": 0,
   "physical_cold_boot_tested": true,
   "operator_confirmed_all_power_removed": true,
-  "operator_confirmation": "已拔掉全部供电并重接",
+  "operator_confirmation": "I disconnected all power sources and reconnected them.",
   "operator_action": "Remove USB and all other power, wait at least five seconds, reconnect",
   "configuration_or_software_download_during_cold_test": false,
   "board_release_ready": false,

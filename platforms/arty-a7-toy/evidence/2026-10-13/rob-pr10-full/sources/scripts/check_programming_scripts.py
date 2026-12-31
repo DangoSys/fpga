@@ -1,4 +1,4 @@
-"""离线注入 Vivado API 返回值、异常与配置状态，检查实际 Tcl 入口。"""
+"""Exercise the real Tcl entry point offline with simulated Vivado results, exceptions and configuration states."""
 
 import argparse
 import json

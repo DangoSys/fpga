@@ -1,4 +1,4 @@
-"""核验 ROB RAM 候选档案；实物资格不从旧版本继承。"""
+"""Verify the ROB RAM candidate archive independently of previous hardware results."""
 
 import argparse
 import hashlib

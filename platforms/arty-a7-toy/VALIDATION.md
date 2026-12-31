@@ -1,22 +1,14 @@
-# 当前版本验证范围
+# Validation scope
 
-对象为 `arty-a7-rob-pr10-2026-10-13`、位流 `9f6f6843…95942`、ROB BRAM + PR10、UART。
-摘要与提交见 [发布信息](HARDWARE_RELEASE.json)。
+The [release record](HARDWARE_RELEASE.json) pins the digests and commits for `arty-a7-rob-pr10-2026-10-13`, UART bitstream `9f6f6843…95942` with ROB BRAM and PR #10.
 
-[完整报告](evidence/2026-10-13/rob-pr10-full/REPORT.md)和
-[机器结果](evidence/2026-10-13/rob-pr10-full/RESULT.json)绑定本版：
+The [report](evidence/2026-10-13/rob-pr10-full/REPORT.md) and [machine-readable results](evidence/2026-10-13/rob-pr10-full/RESULT.json) cover this build.
 
-- Vivado 完整实现：53,929 LUT、33,943 FF、15,579 Slice、31 BRAM tile、117 DSP。
-- WNS +1.276ns、WHS +0.012ns，TNS/THS与路由错误为零；无 Critical DRC/CDC，普通警告保留。
-- ROB/存储器/计算单元、真实 CPU 的 Gemmini/FPU/DMA、UART 加载、Linux 五项检查和实际 CDC IP。
-- Slice 98.29%，仅余 271，BRAM/DSP 余量不等于足够扩展大量功能。
+- Vivado implementation used 53,929 LUTs, 33,943 FFs, 15,579 slices, 31 BRAM tiles and 117 DSPs.
+- WNS +1.276 ns and WHS +0.012 ns. TNS, THS and routing errors were zero. No critical DRC or CDC findings. Other warnings remain in the logs.
+- Tests covered the ROB, memories, compute units, CPU-driven Gemmini/FPU/DMA, UART loading, five Linux checks and actual CDC IP.
+- Slice use reached 98.29%, with only 271 free. Spare BRAM and DSP capacity alone cannot guarantee room for major features.
 
-队友回传本版实板通过的 [PPA 报告](evidence/2026-10-13/team-return/README.md)，原始机器结果、
-编程/串口日志尚未随报告提交。后续报告与原始证据分开，不回写发布时的机器状态。
-当前未验收新版 Flash 冷启动、整模型或长期 DDR/环境稳定性。
-MMIO SLVERR 送到 AXI 输入不等于非阻塞缓存同步访问异常保障；页面保护是独立路径。
-频率估算不等于升频实测；温度/电压不等于功耗。
+The [team PPA report](evidence/2026-10-13/team-return/README.md) reports a board pass. It did not include raw machine results or programming and serial logs. The release retains its original status. Flash cold boot, full models and long-term DDR and environmental stability remain unverified. AXI MMIO SLVERR does not guarantee synchronous faults through the nonblocking cache. Page protection operates separately. Frequency estimates do not establish a tested overclock. Temperature and voltage alone do not measure power.
 
-面积比较用 [阶段 02 UART 基线](../../history/02-toy-linux/README.md)：54,413 LUT、35,600 FF、
-15,663 Slice、29 BRAM、117 DSP。旧 Flash 属于另一实现。
-旧综合/上板说明保留在 [文档快照](../../history/02-toy-linux/uart/docs/VALIDATION.md)。
+Compare against [stage 02 UART](../../history/02-toy-linux/README.md) with 54,413 LUTs, 35,600 FFs, 15,663 slices, 29 BRAMs and 117 DSPs. Flash used a different implementation. See the [earlier synthesis and board notes](../../history/02-toy-linux/uart/docs/VALIDATION.md).

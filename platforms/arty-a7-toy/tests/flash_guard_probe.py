@@ -1,4 +1,4 @@
-"""隔离进程内替代编程边界，确保测试永不访问串口或启动 Vivado。"""
+"""Stub programming operations in an isolated process to prevent serial access and Vivado launches."""
 
 import json
 from pathlib import Path

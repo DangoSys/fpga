@@ -14,7 +14,7 @@
       "sha256": "908b5678edf5a710187480974c0c699ca8833faede20d044b7131060c3161292"
     },
     "software/build_gemmini_image.py": {
-      "sha256": "949a59cbc4bd494cbe793b392aaccc237637c809667b6bd5dd211e2176e6fcbf"
+      "sha256": "1cf375e00cac9068795a48acbf510757c3846ecc14155e197eb22064c4cf3a02"
     },
     "software/gemmini_linux_check.c": {
       "sha256": "2fa2f6d73d674d89344ffd058f28712380c2de04d64a88b43fe141e30e9df467"
@@ -26,7 +26,7 @@
       "sha256": "5bf2eca25081e014ff0de67ae0aeb41cb4380a2767a08a109a3bf6c19238b308"
     },
     "software/prepare_gemmini_linux.py": {
-      "sha256": "358cee302a2a8ee6672cbf4c830776a6047dc33793a272a89f7343729ca0b3ec"
+      "sha256": "5bfdd195a04a2b61b9a25b05bfe81d6206cca73f5209f16b10fadf9eec2cccf2"
     },
     "software/prepare_platform.py": {
       "sha256": "f053463897045e1929d65aa9614b7b871c1c6c342f1f15865793883c858f3d61"

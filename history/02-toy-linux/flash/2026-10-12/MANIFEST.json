@@ -2,7 +2,7 @@
   "run_date": "2026-10-12",
   "time_zone": "Asia/Shanghai",
   "files": {
-    "FLASH_RESULT.json": "5a5c8e21587cae91df24d441d583dc921a234f0514bf0d72e7cdd7655145ff92",
+    "FLASH_RESULT.json": "664d5e6725662c02076dfbbf6fd96b7d9a91cb521f44888130eaabacbf9d24da",
     "hardware/AUTOMATIC_BOOT_RESULT.json": "feb7d92ca4b20cf61a30457c106ea69a037c3df4f10341442df0f5e38855cc0d",
     "hardware/cold-boot-1.json": "2398886bf5cae63dd21096cd330e4706db21c9fa6f8c9c52adf531e95ee41d44",
     "hardware/cold-boot-1.log": "e40b11c9ba506c9c3438a8eb3d58f006f6e7033fc0d1374b45a316f607fcf9da",
@@ -27,7 +27,7 @@
     "implementation/RUN.json": "1a01b286dbd865efd5b08c961b421e7d306f02f406e984207ae7bd837cf0207f",
     "implementation/vivado.jou": "26344333d0976ce3e5b24489f241dd193c1c2fa851c3ae0d7a57dc9c1fe6d2fe",
     "implementation/vivado.log": "162cd27c49df41ef1c2fa4fed7c443217ba97d9bc9e4a83163ae82eb085f5fcf",
-    "README.md": "4aec80e940a31174e19cb41bd8460acdf073bd2e07f6fa8191810e9bc8d17912",
+    "README.md": "8aaf905612f407f25a69f1c9eaaf09fc60777e59019479c42a3846af3b452770",
     "software/FLASH_IMAGE.json": "5abfd2bcabfbc0aa3c900171d26f34b068e886dbf29c95890adfe41c37d74f2a",
     "software/MANIFEST.json": "dcae443f8c034f4965b3ae1728868c74041e62bdd6b7cc3d0ef1882a05ab769f",
     "software/toy_flash.log": "6dd18956cf3b17d446cee82610195808545c0deec09472451c287c9ca473a98e",

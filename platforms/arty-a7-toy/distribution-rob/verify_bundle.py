@@ -1,4 +1,4 @@
-"""烧录前离线核验下载包中的全部文件；本入口不连接硬件。"""
+"""Verify all downloaded files offline before programming. This entry point does not access hardware."""
 
 import argparse
 import hashlib
@@ -20,9 +20,9 @@ def verify(root):
     for name, expected in record["files"].items():
         path = (root / name).resolve()
         if not path.is_relative_to(root) or not path.is_file():
-            raise ValueError("下载包文件缺失或路径无效：" + name)
+            raise ValueError("Missing bundle file or invalid path: " + name)
         if path.stat().st_size != expected["bytes"] or digest(path) != expected["sha256"]:
-            raise ValueError("下载包摘要不匹配：" + name)
+            raise ValueError("Bundle digest mismatch: " + name)
     print(f"PASS BUNDLE {record['flow']} files={len(record['files'])}")
     return record
 

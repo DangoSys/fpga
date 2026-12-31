@@ -164,6 +164,6 @@
       "cpu_over_accelerator": 0.4302
     }
   ],
-  "timing_scope": "分块、DMA、配置、同步和 CPU 跨 K 累加；不是纯 MAC 延迟",
+  "timing_scope": "Includes tiling, DMA, configuration, synchronization and CPU accumulation across K tiles. This measures more than MAC latency.",
   "model_end_to_end_tested": false
 }

@@ -1,44 +1,43 @@
-# Arty A7-100T PR10（ROB BRAM + AXI 修复）位流：PPA 分析报告
+# Arty A7-100T PR #10 PPA report for ROB BRAM and AXI fixes
 
-- 日期：2026-10-13
-- 发布：`arty-a7-rob-pr10-2026-10-13`（工程预发布）
-- 位流：`toy_a7_rob_pr10_uart.bit`（包内文件名 `toy_a7_uart.bit`），SHA256 `9f6f6843…95942`
-- 器件：xc7a100tcsg324-1，profile `ROB_OPERAND_BRAM_WITH_PR10_FIXES`
-- 工具：Vivado 2024.1（lin64）；实现耗时 1,415 秒（超时 3,600 秒）
-- 验证输入提交 `5d20e94e`，发布源码提交 `9eaa676`
-- 板上实测：**本次为首次实板验证**（发布时 `physical_hardware_tested=false`），结果 PASS
+> English translation of the [team submission](https://github.com/DangoSys/fpga/blob/5cc61eb560e018cb876ebb8b35be9259d29d9c7f/platforms/arty-a7-toy/evidence/2026-10-13/team-return/PPA_REPORT_PR10.md). The original comparisons mix UART and Flash baselines. Read the [corrections](README.md) before quoting these figures or attributing timing changes.
 
-## 1. Performance（性能）
+- Date — 2026-10-13
+- Engineering preview `arty-a7-rob-pr10-2026-10-13`
+- Bitstream `toy_a7_rob_pr10_uart.bit` (`toy_a7_uart.bit` in the bundle), SHA256 `9f6f6843…95942`
+- Device `xc7a100tcsg324-1`, profile `ROB_OPERAND_BRAM_WITH_PR10_FIXES`
+- Vivado 2024.1 (lin64), 1,415 seconds for implementation with a 3,600-second timeout
+- Validation inputs `5d20e94e`, published sources `9eaa676`
+- **First reported hardware run**, PASS. At release `physical_hardware_tested=false`.
 
-### 1.1 时序（布线后，来自 `evidence/2026-10-13/rob-pr10-full/implementation`）
+## 1. Performance
 
-| 指标 | 值 |
+### 1.1 Post-route timing from `evidence/2026-10-13/rob-pr10-full/implementation`
+
+| Metric | Value |
 |---|---|
 | WNS / TNS | +1.276 ns / 0 |
 | WHS / THS | +0.012 ns / 0 |
 | WPWS | +0.187 ns |
-| 布线错误 | 0 |
-| Critical DRC / CDC | 0 / 0（普通 DRC 警告 360 条，与基线同类） |
-| 结论 | 所有用户约束均满足 |
+| Routing errors | 0 |
+| Critical DRC / CDC | 0 / 0 (360 ordinary DRC warnings similar to baseline) |
+| Outcome | All user constraints met |
 
-| 时钟域 | 周期 | WNS | 说明 |
+| Clock domain | Period | WNS | Notes |
 |---|---|---|---|
-| core_raw（CPU/Gemmini） | 40 ns（25 MHz） | +8.604 ns | 比基线 +7.537 ns 提升 1.07 ns |
-| clk_pll_i（MIG UI） | 12 ns（83.3 MHz） | +2.959 ns | 14,674 端点 |
-| ref_raw（IDELAYCTRL） | 5 ns | +1.756 ns | |
+| core_raw (CPU/Gemmini) | 40 ns (25 MHz) | +8.604 ns | 1.07 ns above the cited +7.537 ns baseline |
+| clk_pll_i (MIG UI) | 12 ns (83.3 MHz) | +2.959 ns | 14,674 endpoints |
+| ref_raw (IDELAYCTRL) | 5 ns | +1.756 ns | |
 
-**Fmax 估算（core_raw）：** 1/(40−8.604) ns ≈ **31.85 MHz**，比当前 25 MHz 余量约 27%。
-关键路径：`dcache/s2_tag_match_way_reg[1]` → `cores_0/mem_reg_wdata_reg[6]`
-（D$ tag 匹配 → MEM 写数据，与基线同一条路径性质），仍以布线延迟为主。
-ROB 操作数改 BRAM 后，这条 D$→MEM 旁路的关键路径 slack 变好约 1 ns。
+**Estimated core_raw Fmax** is 1/(40−8.604) ns ≈ **31.85 MHz**, about 27% above 25 MHz. The critical path runs from `dcache/s2_tag_match_way_reg[1]` to `cores_0/mem_reg_wdata_reg[6]`, a D-cache tag match to MEM write-data bypass like the earlier path. Routing dominates delay. The report observed roughly 1 ns more slack after the ROB change.
 
-### 1.2 板上实测（本次，`host/check_linux_gemmini.py`）
+### 1.2 Hardware measurements with `host/check_linux_gemmini.py`
 
-DDR 完整读回 25,797,640 字节用时 **810.2 秒**；Linux 定时器 103,194,000 ns（约 103 ms）。
+Reading back all 25,797,640 DDR bytes took **810.2 seconds**. The Linux timer measured 103,194,000 ns (about 103 ms).
 
-16 个矩阵用例（OS/WS 交替两轮，单位 ns）：
+The 16 matrix cases alternated OS and WS over two rounds. Times are in ns.
 
-| M/N/K | 模式 | 第 1 轮 CPU / 加速器 | 第 2 轮 CPU / 加速器 |
+| M/N/K | Mode | Round 1 CPU / accelerator | Round 2 CPU / accelerator |
 |---|---|---:|---:|
 | 8/8/8 | OS | 654 k / 2,698 k | 2,390 k / 884 k |
 | 8/8/8 | WS | 602 k / 852 k | 618 k / 2,778 k |
@@ -49,18 +48,17 @@ DDR 完整读回 25,797,640 字节用时 **810.2 秒**；Linux 定时器 103,194
 | 8/24/8 | OS | 3,356 k / 3,584 k | 3,280 k / 1,708 k |
 | 8/24/8 | WS | 1,570 k / 3,758 k | 6,784 k / 3,708 k |
 
-（`k` = 千纳秒，即微秒。加速器计时含分块/DMA/配置/同步/CPU 跨 K 累加，非纯 MAC 延迟。）
+`k` denotes a thousand ns, or one microsecond. Accelerator times include tiling, DMA, configuration, synchronization and CPU accumulation across K tiles.
 
-分析：
-- 功能上 16 用例全部与 CPU 参考逐元素一致（PASS），15 个程序全部返回 0。
-- 计时受 Linux 调度影响，两轮同用例之间波动很大（例如 OS 8/8/8 加速器 2,698 k vs 884 k）。
-- 与基线位流相比，这些小矩阵的端到端耗时没有系统性变化——符合预期，因为 ROB 操作数
-  存到 BRAM 只改微架构存储，不改 Gemmini 的乘加路径和 DMA/配置开销。
-- 理论峰值 8×8 MAC × 25 MHz = 1.6 GMAC/s（INT8），当前端到端利用率仍远低于峰值。
+Observations
+- All 16 cases matched the CPU reference element by element. All 15 programs returned zero.
+- Linux scheduling contributed to large variations, such as 2,698 k versus 884 k for OS 8/8/8 on the accelerator.
+- These small matrices showed no systematic end-to-end change from baseline. Moving ROB operands to BRAM preserves the Gemmini MAC path and DMA and configuration overhead.
+- The theoretical INT8 peak is 8×8 MACs × 25 MHz = 1.6 GMAC/s. End-to-end utilization remains far below peak.
 
-## 2. Area（面积）
+## 2. Area
 
-| 资源 | PR10 | 可用 | 利用率 | 基线 | 变化 |
+| Resource | PR10 | Available | Utilization | Baseline | Change |
 |---|---:|---:|---:|---:|
 | Slice | 15,579 | 15,850 | **98.29%** | 15,663 | −84 |
 | LUT | 53,929 | 63,400 | 85.06% | 54,413 | −484 |
@@ -69,80 +67,69 @@ DDR 完整读回 25,797,640 字节用时 **810.2 秒**；Linux 定时器 103,194
 | DSP | 117 | 240 | 48.75% | 117 | 0 |
 | Bonded IOB | 60 | 210 | 28.57% | 62 | −2 |
 
-层次分解（LUT / FF / RAMB36 / DSP）：
+Hierarchy breakdown by LUT, FF, RAMB36 and DSP
 
-| 模块 | LUT | FF | RAMB36 | DSP | LUT 占比 |
+| Module | LUT | FF | RAMB36 | DSP | LUT share |
 |---|---:|---:|---:|---:|---:|
-| toy_a7_top（总计） | 53,929 | 33,943 | 27 | 117 | 100% |
-| ├ Gemmini（accelerators_0） | 22,610 | 15,033 | 18 | 95 | 41.9% |
-| ├ FPU（fpuOpts_0） | 7,790 | 2,618 | 0 | 9 | 14.4% |
-| ├ Rocket 核心（cores_0） | 5,905 | 1,895 | 0 | 13 | 10.9% |
-| ├ DDR3 MIG（ddr_controller） | 4,569 | 4,081 | 0 | 0 | 8.5% |
-| ├ D$（dcache） | 2,954 | 3,330 | 9 | 0 | 5.5% |
-| ├ Frontend/I$ | 2,041 | 2,221 | 0（8×RAMB18） | 0 | 3.8% |
+| toy_a7_top (total) | 53,929 | 33,943 | 27 | 117 | 100% |
+| ├ Gemmini (accelerators_0) | 22,610 | 15,033 | 18 | 95 | 41.9% |
+| ├ FPU (fpuOpts_0) | 7,790 | 2,618 | 0 | 9 | 14.4% |
+| ├ Rocket core (cores_0) | 5,905 | 1,895 | 0 | 13 | 10.9% |
+| ├ DDR3 MIG (ddr_controller) | 4,569 | 4,081 | 0 | 0 | 8.5% |
+| ├ D$ (dcache) | 2,954 | 3,330 | 9 | 0 | 5.5% |
+| ├ Frontend/I$ | 2,041 | 2,221 | 0 (8×RAMB18) | 0 | 3.8% |
 | └ PTW | 678 | 567 | 0 | 0 | 1.3% |
 
-（RAMB18 另有 8 个，用于 Frontend；BBTile 汇总 LUT 42,551 / FF 25,879 / RAMB36 27 / DSP 117。）
+Frontend also uses eight RAMB18s. BBTile totals 42,551 LUTs, 25,879 FFs, 27 RAMB36s and 117 DSPs.
 
-分析：
-- **收益来自 Gemmini 的 ROB 操作数改 BRAM**：Gemmini 的 LUT 23,115→22,610（−505）、
-  FF 16,689→15,033（−1,656）、RAMB36 16→18（+2），正好对应"两份 64 位操作数从寄存器
-  移入 16×128 1R1W BRAM"的改动。全片 FF 下降 1,657 个，几乎全部来自这里。
-- 但 **Slice 占用仍高达 98.29%**（空闲从 187 增至 271），真正的约束没变：Slice 打包
-  几乎打满，LUT 才 85%。要再塞功能，得靠 FPU 裁剪或把更多 LUTRAM 映射到 BRAM/DSP，
-  而不是继续在 Gemmini 内腾寄存器。
-- BRAM 和 DSP 仍有大量余量（22.96% / 48.75%），可用。
+Observations
+- **Gemmini ROB operands moved to BRAM.** The report compares 23,115 → 22,610 LUTs (−505), 16,689 → 15,033 FFs (−1,656) and 16 → 18 RAMB36s (+2) for two 64-bit operands in 16×128 1R1W BRAM. This accounts for nearly all of the reported 1,657 FF reduction.
+- **Slice occupancy remains 98.29%** with free slices rising from 187 to 271. Packing limits expansion despite LUT use near 85%. The report suggests reducing the FPU or mapping more LUT-based logic to BRAM or DSPs.
+- BRAM and DSP utilization of 22.96% and 48.75% leaves capacity.
 
-## 3. Power（功耗）
+## 3. Power
 
-### 3.1 板上实测（XADC，通过 JTAG 读取，配置后空闲态，10 次采样）
+### 3.1 Ten idle XADC samples via JTAG after configuration
 
-| 参数 | PR10 | 基线位流 | 说明 |
+| Parameter | PR10 | Baseline bitstream | Notes |
 |---|---|---|---|
-| 结温 | 51.3–51.7 °C | 51.4–51.7 °C | 几乎相同 |
-| VCCINT | 1.007 V | 1.006 V | 正常 |
-| VCCAUX | 1.806 V | 1.806 V | 正常 |
-| VCCBRAM | 1.006 V | 1.006 V | 正常 |
+| Junction temperature | 51.3–51.7 °C | 51.4–51.7 °C | Nearly identical |
+| VCCINT | 1.007 V | 1.006 V | Normal |
+| VCCAUX | 1.806 V | 1.806 V | Normal |
+| VCCBRAM | 1.006 V | 1.006 V | Normal |
 
-### 3.2 结论与局限
+### 3.2 Interpretation and limits
 
-- **没有功耗数值（W）**：构建日志和发布包里都没有 `report_power`，routed DCP 未发布，
-  XADC 读不到电流。这与基线段落的局限一致。
-- 唯一可比的板上信号是空闲结温：PR10 与基线几乎完全一致（约 51.5 °C），说明
-  ROB 操作数 BRAM 化在空闲态没有带来可测量的热/功耗变化——符合"寄存器→BRAM 静态
-  功耗略降、但 BRAM 使能后动态相近"的预期，但量级太小，XADC 温度分辨率看不出。
-- 补齐建议同基线：构建脚本加 `report_power`；USB 5V 输入串功率计，分空闲/Linux 空闲/
-  Gemmini 回归三档实测；或例化 XADC 电流通道。
+- **No wattage was measured.** Neither build logs nor release files include `report_power`. The routed DCP was unpublished and XADC provided no current reading. The baseline has the same limitation.
+- Idle junction temperature was about 51.5 °C for both builds. The report found no measurable thermal difference and suggested any static or dynamic power changes could be below XADC temperature resolution. The readings cannot establish a change in power.
+- Suggested follow-up includes `report_power` in the build, a USB 5 V meter during configured idle, Linux idle and Gemmini regression, or a current-sensing channel connected to XADC.
 
-## 4. 与基线（Release 2026-10-12 的 toy_a7_uart.bit）对比小结
+## 4. Comparison with the cited 2026-10-12 `toy_a7_uart.bit` baseline
 
-| 维度 | 基线 | PR10 | 变化 |
+| Metric | Baseline | PR10 | Change |
 |---|---|---|---|
 | core_raw WNS | +7.537 ns | +8.604 ns | +1.07 ns |
-| 理论 Fmax | ~30.8 MHz | ~31.85 MHz | +1 MHz |
+| Estimated Fmax | ~30.8 MHz | ~31.85 MHz | +1 MHz |
 | LUT | 54,413 | 53,929 | −484 |
 | FF | 35,600 | 33,943 | −1,657 |
-| Slice | 15,663（98.54%） | 15,579（98.29%） | −84 |
+| Slice | 15,663 (98.54%) | 15,579 (98.29%) | −84 |
 | BRAM tile | 29 | 31 | +2 |
 | DSP | 117 | 117 | 0 |
-| 空闲结温 | ~51.6 °C | ~51.5 °C | 无变化 |
+| Idle junction temperature | ~51.6 °C | ~51.5 °C | No change |
 
-结论：PR10 的 ROB BRAM 改动按设计用少量 BRAM（+2）换掉了约 1,657 个 FF，顺手把关键
-路径 slack 改善了约 1 ns，DSP/功能/软件路径不变；AXI 写响应修复（`toy_a7_platform.sv`
-的 bresp）不占可测资源。整体是净正面的微架构优化，但 Slice 仍接近打满，是后续加功能的
-主要瓶颈。
+The report associates two extra BRAM tiles with about 1,657 fewer FFs and observes roughly 1 ns more slack. DSP use, functionality and software paths remained unchanged. It attributes no measurable area cost to the `bresp` fix in `toy_a7_platform.sv`. Slice occupancy remains the main limit on new features. See the [baseline corrections](README.md).
 
-## 5. 实板验证状态（本次完成）
+## 5. Reported hardware verification
 
-| 检查 | 结果 |
+| Check | Result |
 |---|---|
-| JTAG 烧录 + DONE/EOS/CRC 校验 | PASS（走 PR10 修过的 program_arty.tcl） |
-| 板上 loader 响应 | DDR=256 MiB，CPU=25 MHz |
-| DDR 完整读回 | 25,797,640 字节，810.2 s |
-| Linux 启动 | OpenSBI 1.9 → Linux 6.6.0 → BusyBox |
-| 系统检查 | COW / 页保护 / FP64 / 定时器 PASS |
-| Gemmini | 16 用例 + 原 13 项，15 程序全 0 |
-| watchdog | true/false/超时 = 0/1/137，watcher 回收 |
-| 收尾 shell | PASS，MemTotal 245,888 KiB，串口延迟恢复 16 ms |
+| JTAG and DONE/EOS/CRC | PASS via the corrected `program_arty.tcl` |
+| Board loader response | DDR=256 MiB, CPU=25 MHz |
+| Full DDR readback | 25,797,640 bytes, 810.2 s |
+| Linux boot | OpenSBI 1.9 → Linux 6.6.0 → BusyBox |
+| System checks | COW / page protection / FP64 / timer PASS |
+| Gemmini | 16 cases and 13 original tests, all 15 programs returned 0 |
+| Watchdog | true/false/timeout = 0/1/137, watcher reaped |
+| Final shell | PASS, MemTotal 245,888 KiB, serial latency restored to 16 ms |
 
-最终判定 `PASS_LINUX_AND_GEMMINI_HARDWARE`；`flash_written=false`（未写 Flash，未做冷启动验证）。
+Final result `PASS_LINUX_AND_GEMMINI_HARDWARE` with `flash_written=false`. Flash programming and cold boot were outside this run.

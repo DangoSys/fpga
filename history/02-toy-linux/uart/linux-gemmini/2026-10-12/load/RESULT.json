@@ -8,5 +8,5 @@
   "result": "PASS_DDR_READBACK_AND_LINUX_BOOT",
   "kind": "derived-load-stage-record",
   "linux_boot": true,
-  "scope": "仅记录已完成的完整 DDR 校验及 Linux 启动阶段，不代表其他阶段的结论。"
+  "scope": "Covers full DDR verification and Linux boot only. Other stages were outside this check."
 }

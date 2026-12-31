@@ -1,23 +1,18 @@
-# Flash 掉电启动与恢复路线
+# Flash cold boot and recovery
 
-Flash 仍有用途，`boot/`、`host/flash.py`、`host/observe_flash_boot.py` 与相关 Tcl 保留在平台。
-**已验收的 Flash 产物属于阶段 02**，不是当前 ROB/PR10 UART 的固化版。
+The platform retains `boot/`, `host/flash.py`, `host/observe_flash_boot.py` and the associated Tcl scripts. **Only stage 02 has a verified Flash bundle.** The current ROB/PR10 release uses UART.
 
-## 对应版本
+## Compatible artifacts
 
-旧 Flash 位流 `78d2e703…23c18` 配原约 17.4 MB Linux 镜像，已完成烧写/读回和真实断电启动。
-[原记录](../../history/02-toy-linux/flash/2026-10-12/README.md)与
-[机器结果](../../history/02-toy-linux/flash/2026-10-12/FLASH_RESULT.json)移入对应阶段。
-使用 [2026-10-12 Release](https://github.com/DangoSys/fpga/releases/tag/arty-a7-toy-2026-10-12)
-的 Flash 组合，不能混配当前 UART 位流、旧 MCS 和新软件。
+Flash bitstream `78d2e703…23c18` and the original 17.4 MB Linux image passed programming, readback and physical power cycling. See the [boot record](../../history/02-toy-linux/flash/2026-10-12/README.md) and [results](../../history/02-toy-linux/flash/2026-10-12/FLASH_RESULT.json). Use the matched Flash files from the [2026-10-12 release](https://github.com/DangoSys/fpga/releases/tag/arty-a7-toy-2026-10-12). Never mix the old MCS with the current UART bitstream or new software.
 
-- JP1 短接、SW0=0：SPI 配置 FPGA，Boot ROM 从 Flash 解压到 DDR，进入 OpenSBI/Linux。
-- SW0=1 后 BTN0：UART 恢复；运行时 DDR 与 initramfs 修改仍会掉电丢失。
-- 当前 ROB/PR10 未重新完成 Flash 实现与冷启动验收。
+- With JP1 shorted and SW0=0, SPI configures the FPGA. Boot ROM decompresses the image from Flash into DDR and starts OpenSBI and Linux.
+- Set SW0=1 and press BTN0 for UART recovery. DDR and initramfs changes disappear on power loss.
+- The ROB/PR10 configuration still needs Flash implementation and cold-boot validation.
 
-## 保留的构建与操作入口
+## Build and program
 
-在隔离 Linux 环境先生成寄存器 ROB 配置及原软件，再构建 Flash 目标：
+In an isolated Linux environment, generate the register-based ROB and original software before building the Flash target.
 
 ```bash
 python3 -m pip install -r boot/requirements.txt
@@ -26,9 +21,4 @@ python3 scripts/prepare_flash_boot.py --payload build/board-software/fw_payload.
 python3 scripts/start_board_build.py --flash
 ```
 
-烧写用 `board/make_flash_image.tcl`、`board/program_flash.tcl` 或 `host/flash.py`。
-按实物确认 Flash 料号，擦写前完整备份 16 MiB，备份保留本地。
-具体参数、分区与 CRC 见 [原流程快照](../../history/02-toy-linux/flash/docs/FLASH_BOOT.md)。
-烧写/verify 完成后，以 `host/observe_flash_boot.py --require-disconnect` 观察真实断电重接，
-确认全部电源移除后无需重新配置/加载仍可取得 Linux 检查结果。
-新组合必须独立保存实现、镜像、烧写与冷启动证据，不能继承旧结论。
+Use `board/make_flash_image.tcl` and `board/program_flash.tcl` or `host/flash.py`. Confirm the actual Flash part and save a local backup of all 16 MiB before erasing. The [original procedure](../../history/02-toy-linux/flash/docs/FLASH_BOOT.md) lists parameters, partitions and CRC checks. After programming and verification, run `host/observe_flash_boot.py --require-disconnect`. Disconnect every power source and reconnect. Confirm Linux checks pass without reconfiguration or reloading. Archive implementation, image, programming and cold-boot evidence separately for every new combination.

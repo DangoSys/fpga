@@ -1,4 +1,4 @@
-"""离线核验标准镜像与实物日志；仅从实际 PASS 行汇总计算耗时。"""
+"""Verify the standard image and board logs offline. Sum compute times only from actual PASS lines."""
 
 import argparse
 import hashlib
@@ -32,7 +32,7 @@ def main():
     parser.add_argument("--hardware-result", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--expected-bit-sha256",
-                        help="核验其他位流时显式指定摘要；省略时使用当前固定 UART 发布")
+                        help="Specify the digest for another bitstream. Defaults to the currently pinned UART release.")
     args = parser.parse_args()
     build = read(args.build_record)
     result = read(args.hardware_result)
@@ -106,7 +106,7 @@ def main():
         "console_sha256": hashlib.sha256(raw).hexdigest(),
         "payload_sha256": build["payload_sha256"],
         "matrix_measurements": measurements,
-        "timing_scope": "分块、DMA、配置、同步和 CPU 跨 K 累加；不是纯 MAC 延迟",
+        "timing_scope": "Includes tiling, DMA, configuration, synchronization and CPU accumulation across K tiles. This measures more than MAC latency.",
         "model_end_to_end_tested": False,
     }
     if args.output:

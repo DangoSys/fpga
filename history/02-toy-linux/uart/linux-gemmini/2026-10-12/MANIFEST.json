@@ -6,7 +6,7 @@
   "upstream_commit": "1f3d54535bd5fb76d5fd2f6b05ed36e591cf3097",
   "flash_written": false,
   "model_end_to_end_tested": false,
-  "log_selection": "DDR/启动日志为有用阶段的原文前缀；两个回归的算子串口日志为完整原文。",
+  "log_selection": "The DDR and boot logs retain the original prefixes for the relevant stages. Both regression runs include complete raw UART logs for the operators.",
   "files": {
     "build/BOARD_FIRMWARE_RESULT.json": {
       "sha256": "a1c458a50c26a7cd05bf17d362771db241d526d909821f7b2ed32a42ecf5a8c0",
@@ -17,7 +17,7 @@
       "kind": "run-artifact-or-executed-source"
     },
     "build/INPUT_MANIFEST.json": {
-      "sha256": "b1bd6eb8c04f88d9ab1080118e6ed4ba4e760ad121ec1d30ed42936bc59226c4",
+      "sha256": "ea36b7dc02eaccf2f555b22d30f1e3fdbf19d776ddaac3f024390fd184d8e1fb",
       "kind": "run-artifact-or-executed-source"
     },
     "build/LINUX_GEMMINI_BUILD.json": {
@@ -37,11 +37,11 @@
       "kind": "run-artifact-or-executed-source"
     },
     "first-pass/LOAD_RESULT.json": {
-      "sha256": "a36ce2b6e39608aa4d1f0df71ae8354b5e446a360623891b3846a77d0388e657",
+      "sha256": "49c7a9e63ab20bc6524eacefee4ea439bf1fb1bf835316f520e455400ecbab44",
       "kind": "derived-stage-record"
     },
     "first-pass/PERFORMANCE.json": {
-      "sha256": "fc681a9d01275898476837e413d4edfcd67fbc1c98fcb8be3ac443fabcfb0e0e",
+      "sha256": "e27cb1b8785c5bf28dda0a0393dacc8e059af635130193a2f64e95a9bad2230b",
       "kind": "run-artifact-or-executed-source"
     },
     "first-pass/RESULT.json": {
@@ -129,11 +129,11 @@
       "kind": "run-artifact-or-executed-source"
     },
     "hardware/LOAD_RESULT.json": {
-      "sha256": "a36ce2b6e39608aa4d1f0df71ae8354b5e446a360623891b3846a77d0388e657",
+      "sha256": "49c7a9e63ab20bc6524eacefee4ea439bf1fb1bf835316f520e455400ecbab44",
       "kind": "derived-stage-record"
     },
     "hardware/PERFORMANCE.json": {
-      "sha256": "696de0aa9b3129ae10369afe8d71553922b577170554a1b2d9639048d89d5b20",
+      "sha256": "67d3e1b3370989acd29211f33ea770365b0fd45b8b93721ba795a2f0ed2ed12b",
       "kind": "run-artifact-or-executed-source"
     },
     "hardware/post-console.log": {
@@ -165,7 +165,7 @@
       "kind": "selected-stage-prefix"
     },
     "load/RESULT.json": {
-      "sha256": "a36ce2b6e39608aa4d1f0df71ae8354b5e446a360623891b3846a77d0388e657",
+      "sha256": "49c7a9e63ab20bc6524eacefee4ea439bf1fb1bf835316f520e455400ecbab44",
       "kind": "derived-stage-record"
     },
     "load/transfer.log": {
@@ -173,11 +173,11 @@
       "kind": "selected-stage-prefix"
     },
     "README.md": {
-      "sha256": "77ef4fdb7507cf748201bf751109ac30aaa1f8d3af0d3d52bf53bf5da5f07045",
+      "sha256": "238b1caeb32a25bcafa07f5f3612d82c665bcd37d18d1a78ada6e9e63f5942f7",
       "kind": "documentation"
     },
     "REPORT.md": {
-      "sha256": "0b54513128c3e9432964b1082ebcb04af46b41e8034f7ddef35b7876b2e3a7bf",
+      "sha256": "f1d417d7d061644c4e7ee6d27fb7125da6737cbca6a3596b01d1aed6f6e9287e",
       "kind": "documentation"
     },
     "sources/board/program_arty.tcl": {
@@ -193,11 +193,11 @@
       "kind": "run-artifact-or-executed-source"
     },
     "sources/host/check_linux_gemmini.py": {
-      "sha256": "5554ebb0902b9cca203d48889f59ef160ad958aaac1dbb8d37c0579a1c3e5b2b",
+      "sha256": "56b5419882bfae0bdc5c89ad703e0989c552c1b80a0204abe9ae966897e3a841",
       "kind": "run-artifact-or-executed-source"
     },
     "sources/host/ftdi_transport.py": {
-      "sha256": "f3a88c170f40121febde7fd283a50e54ab5af5b79f0651cb15db9af743d57de7",
+      "sha256": "c988abc00bd1883bc8d14f269f0c3801394c1274c584a9a07c0af388d0affc3e",
       "kind": "run-artifact-or-executed-source"
     },
     "sources/host/load.py": {
@@ -209,15 +209,15 @@
       "kind": "run-artifact-or-executed-source"
     },
     "sources/scripts/remote_linux_gemmini.py": {
-      "sha256": "b99f6cea4cdbc5765cb9778ee12a6485a778f558e1871d40473cd532889c3e60",
+      "sha256": "b5cb75b14c87792644caa47393f7b66e6042d8fb9414caf1c6308956db4632b3",
       "kind": "public-auth-interface-copy"
     },
     "sources/scripts/verify_linux_gemmini.py": {
-      "sha256": "ef336dfa911a71ef9b64618444864dc4f8620d2b53674422ea238fb1b11c2c26",
+      "sha256": "90c7e69169fbb8ca534023f4e1f06e42bf3eb615ee5c65b49fba4d4a829240cc",
       "kind": "run-artifact-or-executed-source"
     },
     "sources/software/build_gemmini_image.py": {
-      "sha256": "949a59cbc4bd494cbe793b392aaccc237637c809667b6bd5dd211e2176e6fcbf",
+      "sha256": "1cf375e00cac9068795a48acbf510757c3846ecc14155e197eb22064c4cf3a02",
       "kind": "run-artifact-or-executed-source"
     },
     "sources/software/gemmini_linux_check.c": {
@@ -225,7 +225,7 @@
       "kind": "run-artifact-or-executed-source"
     },
     "sources/software/prepare_gemmini_linux.py": {
-      "sha256": "358cee302a2a8ee6672cbf4c830776a6047dc33793a272a89f7343729ca0b3ec",
+      "sha256": "5bfdd195a04a2b61b9a25b05bfe81d6206cca73f5209f16b10fadf9eec2cccf2",
       "kind": "run-artifact-or-executed-source"
     },
     "watchdog/check.log": {

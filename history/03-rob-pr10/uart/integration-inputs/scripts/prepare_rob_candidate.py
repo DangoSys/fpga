@@ -1,4 +1,4 @@
-"""为 ROB 操作数候选显式绑定 BRAM，核对 profile 与已有存储器几何参数。"""
+"""Bind the candidate ROB operand memories to BRAM and check the profile against existing memory dimensions."""
 
 import argparse
 import hashlib

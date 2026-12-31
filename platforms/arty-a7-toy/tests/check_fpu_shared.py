@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--baseline-core", type=Path,
                     default=ROOT.parent / "toy-a7-all-dsp-20261010/build/serial-bound",
-                    help="含 ToyLinuxChip.sv 和 FpgaMemories.sv 的原独立 FMA 核心目录")
+                    help="Original standalone FMA core directory containing ToyLinuxChip.sv and FpgaMemories.sv")
 args = parser.parse_args()
 out = ROOT / "build/fpu-shared"
 out.mkdir(parents=True, exist_ok=True)
