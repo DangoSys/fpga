@@ -1,0 +1,30 @@
+{
+  "device": "pebble",
+  "design_pb_sha256": "76145bb4a7e8dd4e1d2e89347431aa99be87a45203591df47cf64c1d77f5a75f",
+  "same_files_including_headers": 197,
+  "changed": [
+    "Controller.sv",
+    "DeviceTop.sv",
+    "SystemControl.sv",
+    "Trace_1.sv",
+    "extern_modules.sv"
+  ],
+  "removed": [
+    "BBSimDRAM.v",
+    "BBSimHarness.sv",
+    "BdbClkDPI.v",
+    "SCUReadDPI.v",
+    "SCUWriteDPI.v",
+    "SimSoc.sv",
+    "TraceDPI.v"
+  ],
+  "added": [
+    "FpgaTop.sv"
+  ],
+  "sha256": {
+    "FpgaTop.sv": "09ee3f63788f33a8ac5df4748cc5ac8ad5d49926fac76e9481e15b5db640a351",
+    "BootRomLines.sv": "5c777e6f11e694794cf08641308786c9da4e1549eff4e04593ca47328ed13a6e",
+    "SMatMulBall.sv": "33e95c25878ed030507a1165e7f15b0bce6c5cd6f64c8fcc24a818a3ad7077dd",
+    "PE.sv": "391929a1ae71a2b17530d7fbb11be8b830b3df2e5683dcd2c93edcf833741812"
+  }
+}

@@ -1,4 +1,4 @@
-"""离线核验标准镜像与实物日志；仅从实际 PASS 行汇总计算耗时。"""
+"""Verify the standard image and board logs offline. Sum compute times only from actual PASS lines."""
 
 import argparse
 import hashlib
@@ -103,7 +103,7 @@ def main():
         "console_sha256": hashlib.sha256(raw).hexdigest(),
         "payload_sha256": build["payload_sha256"],
         "matrix_measurements": measurements,
-        "timing_scope": "分块、DMA、配置、同步和 CPU 跨 K 累加；不是纯 MAC 延迟",
+        "timing_scope": "Includes tiling, DMA, configuration, synchronization and CPU accumulation across K tiles. This measures more than MAC latency.",
         "model_end_to_end_tested": False,
     }
     if args.output:

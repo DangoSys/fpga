@@ -1,4 +1,4 @@
-"""只打包已通过完整实现/RTL 核验的 ROB/PR10 UART 工程预发布，不访问板卡。"""
+"""Package the ROB/PR10 UART preview offline after full implementation and RTL checks pass."""
 
 import argparse
 import hashlib
@@ -55,27 +55,27 @@ def main():
     parser.add_argument("--baseline-core", type=Path, required=True)
     args = parser.parse_args()
     record = json.loads(args.validation.read_text())
-    require(record["result"] == "PASS_ROB_PR10_FULL_VALIDATION", "完整验证尚未通过")
-    require(not record["physical_hardware_tested"], "此入口只发布尚未实板测试的工程预发布")
-    require(record["timing"]["wns_ns"] >= 0 and record["timing"]["whs_ns"] >= 0, "时序未通过")
-    require(record["route_errors"] == record["critical_drc"] == record["critical_cdc"] == 0, "实现存在严重错误")
+    require(record["result"] == "PASS_ROB_PR10_FULL_VALIDATION", "Full validation has not passed")
+    require(not record["physical_hardware_tested"], "This entry point packages engineering previews awaiting board tests only")
+    require(record["timing"]["wns_ns"] >= 0 and record["timing"]["whs_ns"] >= 0, "Timing checks failed")
+    require(record["route_errors"] == record["critical_drc"] == record["critical_cdc"] == 0, "Critical implementation errors detected")
     for name, expected in [(args.bitstream, record["bitstream_sha256"]), (args.payload, record["payload_sha256"]),
                            (args.core_dir / "ToyLinuxChip.sv", record["core_rtl_sha256"]),
                            (args.core_dir / "FpgaMemories.sv", record["memory_rtl_sha256"])]:
-        require(digest(name) == expected, "验证输入摘要不匹配：" + name.name)
+        require(digest(name) == expected, "Validation input digest mismatch: " + name.name)
     for name, expected in record["board_sources"].items():
-        require(digest(ROOT / name) == expected, "板级源码已变：" + name)
+        require(digest(ROOT / name) == expected, "Board source changed: " + name)
     software = json.loads((evidence_path("2026-10-12/linux-gemmini/build/LINUX_GEMMINI_BUILD.json")).read_text())
     require(software["payload_sha256"] == record["payload_sha256"] and
-            args.payload.stat().st_size == software["payload_bytes"], "软件镜像未匹配标准构建记录")
+            args.payload.stat().st_size == software["payload_bytes"], "Software image does not match the standard build record")
     inputs = json.loads((args.os_inputs / "INPUTS.json").read_text())
     for name, item in inputs.items():
         require(digest(args.os_inputs / name) == item["sha256"] and
-                (args.os_inputs / name).stat().st_size == item["bytes"], "软件输入档案已变：" + name)
+                (args.os_inputs / name).stat().st_size == item["bytes"], "Archived software input changed: " + name)
     for name, expected in record["fpu_baseline_rtl"].items():
-        require(digest(args.baseline_core / name) == expected, "FPU 基线输入已变：" + name)
+        require(digest(args.baseline_core / name) == expected, "FPU baseline input changed: " + name)
     repo = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=ROOT, text=True).strip())
-    require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=repo), "先提交全部公开文件，再打包")
+    require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=repo), "Commit all public files before packaging")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)

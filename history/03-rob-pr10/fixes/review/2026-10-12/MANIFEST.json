@@ -197,11 +197,11 @@
       "bytes": 2111
     },
     "README.md": {
-      "sha256": "27339e474128e71804b6c1ed5de2d0c1fe1a81ccd197e992b398b2567aefcc5a",
-      "bytes": 1888
+      "sha256": "26b370b57d8d7268f4cbf85d1d3d7d75e79db028a2407014c5b56cfd377b37a3",
+      "bytes": 1875
     },
     "RESULT.json": {
-      "sha256": "92056e8748cdf031b4ce0a9db0cae2343b986da03dbca829dd2842c1da718704",
+      "sha256": "77cd04ac8de734775fa929558e7bd6383bcb4520ad301766bb635eaadddce18e",
       "bytes": 4827
     },
     "session.log": {
@@ -265,12 +265,12 @@
       "bytes": 4704
     },
     "sources/scripts/check_flash_guards.py": {
-      "sha256": "42129a0be9f1399fac294799294fea791a83004463f9391f77b18c3d828e2535",
-      "bytes": 2536
+      "sha256": "00e22b8159979b39c08aa55cf76a89a8f6bf620547693be2d3d562856301a694",
+      "bytes": 2546
     },
     "sources/scripts/check_programming_scripts.py": {
-      "sha256": "b91b146da58df41b8453a61fd8eaf87e7314d56a8e8fff327270cb3dbed10f10",
-      "bytes": 2804
+      "sha256": "c6587241654e6b9edb0fe39f7a8253bfa78f083d2104d427801cec8a277bfa54",
+      "bytes": 2827
     },
     "sources/tests/axi_smoke_memory.sv": {
       "sha256": "7d0d410549217e73d319b807488812da06d54404a50fce484e1b527ea0e6632d",
@@ -281,8 +281,8 @@
       "bytes": 4494
     },
     "sources/tests/flash_guard_probe.py": {
-      "sha256": "b4e59e6cfbe6c95e99b6f733a7597043f8f394d4c10b0919fd92ab7c5372ada4",
-      "bytes": 1105
+      "sha256": "63176ac1021a4efec13729763c3d51062b00d6c40573ccdb2cb2cdf0fde754f1",
+      "bytes": 1116
     },
     "sources/tests/mock_programming.tcl": {
       "sha256": "fd25ee00f3af89a3ec0416bd68a54f6cf7b3dac99c4a44f0c532cc36228312f1",

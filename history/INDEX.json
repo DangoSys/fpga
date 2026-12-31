@@ -5,14 +5,14 @@
   "stages": [
     {
       "id": "01-arty-a7-prototype",
-      "title": "最早 A7 原型",
+      "title": "Early A7 prototype",
       "branches": [
         "project"
       ]
     },
     {
       "id": "02-toy-linux",
-      "title": "完整 Toy/Linux 与对应验证",
+      "title": "Full Toy/Linux system and validation",
       "branches": [
         "uart",
         "flash"
@@ -20,7 +20,7 @@
     },
     {
       "id": "03-rob-pr10",
-      "title": "ROB 优化与 PR10 修复",
+      "title": "ROB optimization and PR #10 fixes",
       "branches": [
         "uart",
         "fixes"

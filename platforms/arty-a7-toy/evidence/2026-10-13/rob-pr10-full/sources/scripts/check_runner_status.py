@@ -1,4 +1,4 @@
-"""注入检查失败，验证三种实际入口不会遗留上次 PASS；不连接硬件。"""
+"""Inject failures into three entry points and check that none retain a stale PASS. Runs offline."""
 
 import argparse
 import hashlib
@@ -16,7 +16,7 @@ OUT = ROOT / "build/runner-status-check"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline-ref", help="仅用旧源码反测，预期复现遗留 PASS")
+    parser.add_argument("--baseline-ref", help="Run the negative control on the old sources only. Expect a stale PASS.")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     cases = []

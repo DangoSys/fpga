@@ -41,7 +41,7 @@ synchronizers in the non-Flash configuration. The applied Flash-mode exceptions
 are unchanged; the exact built XDC remains in `sources/board/flash_boot.xdc`.
 
 JP1 is shorted and SW0 is 0 for autonomous boot. See
-[`../../../FLASH_BOOT.md`](../../../FLASH_BOOT.md) for the repeatable build,
+[`../docs/FLASH_BOOT.md`](../docs/FLASH_BOOT.md) for the repeatable build,
 program and recovery commands. Bitstream/MCS/payload binaries and private Flash
 backups are excluded from Git; `MANIFEST.json` hashes all public evidence.
 PCB revision remains unconfirmed, physical Gemmini operator tests and extended

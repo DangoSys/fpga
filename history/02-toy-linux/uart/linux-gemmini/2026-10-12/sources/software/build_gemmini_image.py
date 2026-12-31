@@ -1,4 +1,4 @@
-"""在全新隔离目录按原 bbkernel 流程构建 Linux/Gemmini 测试镜像。"""
+"""Build a Linux/Gemmini test image in a fresh directory with the upstream bbkernel workflow."""
 
 import argparse
 import hashlib

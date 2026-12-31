@@ -1,4 +1,4 @@
-"""重新生成并验证 PE、FMA、移位、RF、查询与 SubROB 单元；不连接硬件。"""
+"""Regenerate and verify PE, FMA, shift, RF, lookup and SubROB units offline."""
 
 import hashlib
 import json

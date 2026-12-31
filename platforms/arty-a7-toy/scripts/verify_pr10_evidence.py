@@ -1,4 +1,4 @@
-"""离线核验 PR #10 的不可变测试档案，不继承历史实物资格。"""
+"""Verify the fixed PR #10 test archive offline. Hardware qualification is specific to each revision."""
 
 import hashlib
 import json

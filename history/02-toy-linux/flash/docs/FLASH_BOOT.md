@@ -9,7 +9,7 @@ survives power loss. The existing UART load/RUN path remains available for recov
 On 2026-10-12 the connected Arty A7-100T passed Flash programming/readback
 verification, autonomous Linux startup, and a physical power cycle confirmed by
 the operator. Both boots passed all five Linux system checks with exit status 0.
-See [the recorded implementation and hardware evidence](evidence/2026-10-12/flash/README.md).
+See [the recorded implementation and hardware evidence](../2026-10-12/README.md).
 
 ## Layout and switches
 

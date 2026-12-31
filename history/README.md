@@ -1,33 +1,30 @@
-# FPGA 适配阶段与历史版本
+# FPGA development history
 
-阶段按硬件/系统方案划分；验证批次和接口修复归入对应阶段，不另算一个阶段。
-当前开发与使用入口是 [Toy/Linux 平台](../platforms/arty-a7-toy/README.md)。
+Each stage groups a hardware design with its validation and interface fixes. Start new work in [Device FPGA](../platforms/device/README.md) or reproduce board tests on [A7 Toy/Linux](../platforms/arty-a7-toy/README.md). The [legacy K7 P2E example](legacy-k7-p2e/README.md) follows the separate `DigitalTop` flow at `b42a30d`. Its script lacks board constraints and cannot produce a board-ready image.
 
-| 阶段 | 方案与演进 | 内部分类 | 状态 |
+| Stage | Design | Contents | Status |
 |---|---|---|---|
-| [01 最早 A7 原型](01-arty-a7-prototype/README.md) | 简化 CPU、BRAM、SMatMul 8×16 | `project/` 旧工程与验证 | 无 Linux/VM/FPU，已被替代 |
-| [02 完整 Toy/Linux](02-toy-linux/README.md) | CPU、Sv39、FPU、Gemmini 8×8、DDR | `uart/` 基线与软件验证；`flash/` 固化和冷启动 | UART 被优化版替代；旧 Flash 可作恢复方案 |
-| [03 ROB/PR10](03-rob-pr10/README.md) | 保留系统功能，优化存储与修正接口 | `uart/` 中间候选；`fixes/` 评估与自检 | 当前代码在平台目录，中间记录归档于此 |
+| [01 A7 prototype](01-arty-a7-prototype/README.md) | Reduced CPU, BRAM and 8×16 SMatMul | `project/` and tests | Superseded. No Linux, VM or FPU. |
+| [02 Full Toy/Linux](02-toy-linux/README.md) | CPU, Sv39, FPU, 8×8 Gemmini and DDR | `uart/` baseline and software checks, `flash/` persistence and cold boot | UART superseded. Flash remains a recovery option. |
+| [03 ROB and PR #10](03-rob-pr10/README.md) | Memory optimization and interface fixes with the same system features | `uart/` intermediate build and `fixes/` review and checks | Current code lives under platforms. |
 
 ```mermaid
 flowchart LR
-  A[01 A7 原型] --> B[02 完整 Toy/Linux]
-  B --> U[UART 基线与软件验证]
-  B --> F[Flash 固化与断电启动]
-  U --> C[03 ROB BRAM 与 PR10]
-  C --> N[当前 UART 集成版]
+  A[01 A7 prototype] --> B[02 Full Toy/Linux]
+  B --> U[UART baseline and software checks]
+  B --> F[Flash and cold boot]
+  U --> C[03 ROB BRAM and PR 10]
+  C --> N[Current UART integration]
 ```
 
-## 当前使用什么
+## Current entry points
 
-- 新版 UART：[run_hardware.ps1](../platforms/arty-a7-toy/run_hardware.ps1)，固定发布 `arty-a7-rob-pr10-2026-10-13`，属于阶段 03。
-- 旧版 Flash：平台中的 `boot/`、构建/烧写/观察入口仍保留，使用阶段 02 Flash 对应产物；见 [Flash 指南](../platforms/arty-a7-toy/FLASH_BOOT.md)。
-- K7 是另一板卡路线，保留在 [platforms/xc7k160t](../platforms/xc7k160t/README.md)。
+- UART uses the stage 03 release `arty-a7-rob-pr10-2026-10-13` via [run_hardware.ps1](../platforms/arty-a7-toy/run_hardware.ps1).
+- Flash uses the stage 02 artifacts with the retained `boot/` sources and build, programming and observation tools. See the [Flash guide](../platforms/arty-a7-toy/FLASH_BOOT.md).
+- For Kintex-7, see [platforms/xc7k160t](../platforms/xc7k160t/README.md).
 
-## 如何看历史
+## Read the archive
 
-先读阶段 README，再选 UART/Flash 或验证子目录。每个阶段说明方案、变化、验证范围和后续关系。
-原报告、日志、源码/文档快照与 JSON 保留原字节；旧路径、状态及相对链接属于当时布局，
-以阶段 README 为当前导航。重建旧工程应检出对应提交或取对应 Release，避免混入当前构建。
-[INDEX.json](INDEX.json)记录分类/迁移路径，[MOVED_FILES.json](MOVED_FILES.json)记录原文件摘要。
-通过结论只适用于对应位流、软件与测试范围，UART/Flash 不能交叉引用 PPA 基线。
+Read the stage README before choosing a boot path or test run. Reports describe the layout and status at the time of the run. Use the corresponding commit or release to rebuild an old project. Keep UART and Flash PPA baselines separate.
+
+[INDEX.json](INDEX.json) lists categories and paths. [MOVED_FILES.json](MOVED_FILES.json) records digests at relocation. English translations include reports, explanatory metadata and messages in source snapshots. Archive checksums cover the files as displayed here. [TRANSLATION.json](TRANSLATION.json) records the previous digests. See [the original revision](https://github.com/DangoSys/fpga/tree/5cc61eb560e018cb876ebb8b35be9259d29d9c7f) for the exact pre-translation files. Raw logs and measured values are unchanged. Translation does not qualify a new build.

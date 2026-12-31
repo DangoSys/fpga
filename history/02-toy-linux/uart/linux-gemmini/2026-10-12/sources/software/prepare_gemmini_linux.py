@@ -1,4 +1,4 @@
-"""生成匹配实际 8×8 核心的 Linux 测试构建输入，不执行编译。"""
+"""Prepare Linux test inputs for the actual 8x8 core without compiling them."""
 
 import argparse
 import hashlib

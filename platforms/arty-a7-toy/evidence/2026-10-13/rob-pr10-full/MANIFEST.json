@@ -93,7 +93,7 @@
       "bytes": 896021
     },
     "INPUTS.json": {
-      "sha256": "5b035bf2ce1dc6e7398b7311edb7d50abf9f611d443bb78ba92dc005702e7636",
+      "sha256": "dcf3bd2c5cba353fa3cfb91e914c30adcb50b04769b598dedb04d083bae094af",
       "bytes": 19746
     },
     "memory-test.log": {
@@ -105,8 +105,8 @@
       "bytes": 5624
     },
     "REPORT.md": {
-      "sha256": "6ce579973aef7b4ddd3c790e0f2edb74e6f721a0cd8cf638396fdf0fa04d29e2",
-      "bytes": 4384
+      "sha256": "e68bcd842248bbebda88bacef66bb2e94359a2fbea4dced5b00bdd14fb77437d",
+      "bytes": 4641
     },
     "RESULT.json": {
       "sha256": "514ce3da710d242182d2b283975ffea63f1a68ee542847b4768c12d7d9e76eda",
@@ -353,40 +353,40 @@
       "bytes": 4926
     },
     "sources/scripts/check_board_mmio_error.py": {
-      "sha256": "7a1b59e36a0cb2970967334303c3e0c61c013cb0c572a921181c0d644c4bc88d",
-      "bytes": 4408
+      "sha256": "64cd6efe6931fbc36a0faa8a114fb182d54118aedab94ffe723033a72f75bf49",
+      "bytes": 4417
     },
     "sources/scripts/check_board_uart_boot.py": {
       "sha256": "f76a2cd9e255f437652c05793b4299c35c920c97e22ac1b1a9d1dce0f779968d",
       "bytes": 7631
     },
     "sources/scripts/check_core_units.py": {
-      "sha256": "e47ed6e6810763e010f7585ce51dcaebda6cb22a3818117d6557531fd8cd5614",
-      "bytes": 3552
+      "sha256": "2be25b8ecf239de069f2505bdb7428239bd133d99c6884d3c50887276ef51453",
+      "bytes": 3535
     },
     "sources/scripts/check_flash_boot.py": {
       "sha256": "db6f63febbe4dc0b1800df4a13a307380303c871946e31b5d344ea5e13baaf49",
       "bytes": 6775
     },
     "sources/scripts/check_flash_guards.py": {
-      "sha256": "76bba3666d73a87aa698fa714933244f59dbdaa2260cb742462ad71505a10a5b",
-      "bytes": 2615
+      "sha256": "35e71d3fde7af24b2f711f6b107be23ed264ead163a34bc87e707f580252fde6",
+      "bytes": 2625
     },
     "sources/scripts/check_globalrob.py": {
-      "sha256": "d9476b99ea8f68ea1b22fe62648433314c711fb40162349824f9fe89182517b4",
-      "bytes": 3072
+      "sha256": "f2327150d8d85f7aff2ba45590be9d2f12dcf2c5f12125add16d01eade856a22",
+      "bytes": 3083
     },
     "sources/scripts/check_platform_mutations.py": {
-      "sha256": "d8859f7eec70e1e74b55f563de832411969c671bb2444acd8c593fab3c32d922",
-      "bytes": 2959
+      "sha256": "4960b01380376d37fed1450fc92b6a3390eb687cfdaddd3d9878b237387f674e",
+      "bytes": 2968
     },
     "sources/scripts/check_programming_scripts.py": {
-      "sha256": "8bd486cc7b0dbb960984a6dadc1bd97eb5a2b393abbe55e9d99077817dbc02a5",
-      "bytes": 2883
+      "sha256": "b280c91be2158271895dbcd7c4e4ef761280e63039287c143c55cfb897db5caf",
+      "bytes": 2906
     },
     "sources/scripts/check_runner_status.py": {
-      "sha256": "e49aa8b3a75e6688af8de4e9e113a6682d1b48a79adad89bf8b92ee4ee5fb670",
-      "bytes": 3887
+      "sha256": "1ca0b4f6d55f6995f37bdca1d88f3c5cf75cead5ddd922d7d675f7251f053e90",
+      "bytes": 3915
     },
     "sources/scripts/elaborate.sh": {
       "sha256": "fc23feeac3ddaedb3368b87d2dd5f97025242ac59ecc664b974fa7ce313cd2da",
@@ -405,28 +405,28 @@
       "bytes": 1825
     },
     "sources/scripts/offline_check.py": {
-      "sha256": "91c5a9a31f4da1ccc08b71af9a08f9b49786190ce80abe4aa21f5231f14696d0",
-      "bytes": 766
+      "sha256": "40b55d14d1f831da3973b6fada51619a93bd289a974eba14ec66d6e38ae3af8b",
+      "bytes": 789
     },
     "sources/scripts/prepare_flash_boot.py": {
       "sha256": "75ff16be3f820dc2e9e167132d0ca4f20e67ca359a95398413e80430eebf2101",
       "bytes": 4612
     },
     "sources/scripts/prepare_fpga_memories.py": {
-      "sha256": "9d40763492ebbf2bc5aa183e760ec349e31765a0e999af88f476d5e945ab74c4",
-      "bytes": 8114
+      "sha256": "ef80bdcfb7e6c9e7a37c9d6f6951d4defb2af01b959ad3ef695ee9b68fda20f7",
+      "bytes": 8121
     },
     "sources/scripts/prepare_rob_candidate.py": {
-      "sha256": "321b4569d2638342a7c0002ba1db3eb72229c369397289a11ed49633b1f27823",
-      "bytes": 3061
+      "sha256": "1d5b1e45508902521bb1f87e2efa1a574ab88064e1c8b1d0de147f89b486ad0b",
+      "bytes": 3075
     },
     "sources/scripts/prepare_sources.py": {
       "sha256": "eb3637a141d4ef30659eb8086d1d59ec159c710ee81d9f8e64fc38b811632799",
       "bytes": 5437
     },
     "sources/scripts/remote_linux_gemmini.py": {
-      "sha256": "2221acd85bc1876d7730f15bb01f0b50629c2a9b9645b4d12cb74e566cf1e686",
-      "bytes": 4264
+      "sha256": "6c5de3a65e767679ad02dff81a2284f5931743b885d6fe4e475375ab750a7687",
+      "bytes": 4288
     },
     "sources/scripts/resolve_config.py": {
       "sha256": "1c4fb7d8533e659c7f8cb9e0ef5eb93f06d29a51d6b3e2449efe648f8f74000d",
@@ -441,8 +441,8 @@
       "bytes": 4262
     },
     "sources/scripts/start_rob_board_build.py": {
-      "sha256": "0c99afafe707a51fba935a59076288a50b7179e01d330f8a1294c81ee1956cf9",
-      "bytes": 3424
+      "sha256": "45b794592175edcd2426505f78699d7246f335b8a8bbec686db94975abbcb223",
+      "bytes": 3428
     },
     "sources/scripts/verify_flash_evidence.py": {
       "sha256": "6db7b0dcc7323ba07ec6f17d0a09f04b321f8bdd24582ca49184dd654c1ebd45",
@@ -453,20 +453,20 @@
       "bytes": 3808
     },
     "sources/scripts/verify_linux_gemmini.py": {
-      "sha256": "1413703dfa42a6be6ac60e0df6bf3eb95ce8b50671a3a803c7421302eace7b2b",
-      "bytes": 6737
+      "sha256": "5e328284a7ed421f564dbeb6692032858527194f7ac104babbf9a3a588b2f5c0",
+      "bytes": 6820
     },
     "sources/scripts/verify_linux_gemmini_archive.py": {
-      "sha256": "cf8ab6737b2ad3525cf91e528aab64d78261146dec7473596d321812f3bad5e0",
-      "bytes": 4001
+      "sha256": "b273747849e38748997ab95a4b8d764c8530d85fab67a7d421d01e3ce63262bb",
+      "bytes": 3993
     },
     "sources/scripts/verify_pr10_evidence.py": {
-      "sha256": "676df59b35d28e88cf8d90ee832be4000e5cb57587ac751088f30f3619cf017b",
-      "bytes": 4873
+      "sha256": "3a37f9b6e366d045579d914b2a64358b14bb5e03621627ae85edd897aa5c3a85",
+      "bytes": 4894
     },
     "sources/scripts/verify_rob_evidence.py": {
-      "sha256": "584033d959522151572deb863c8213ef4ffc236e9ea60beb5dee1cb21fac0a1a",
-      "bytes": 4755
+      "sha256": "34e44de49602921475157e1cb188509a74a460bd237809c109f071328f0f794e",
+      "bytes": 4769
     },
     "sources/scripts/verify_target.py": {
       "sha256": "39bdd529e55f2b36bed4ba6b10a4b0a400fcb685f6f3e5886d537e8c549932cd",
@@ -533,8 +533,8 @@
       "bytes": 7544
     },
     "sources/tests/check_fpu_shared.py": {
-      "sha256": "8b49410d01211a96291143e78f05b8ac79be050f305d09a445b192110b45b50e",
-      "bytes": 6681
+      "sha256": "55f8a73aa35107ea352de55c74c357507edd8915641562bd475450cd1ed98e3b",
+      "bytes": 6697
     },
     "sources/tests/check_gemmini.py": {
       "sha256": "b34856c40f30e20efe1ba430555b10d6be4000b77d824751b92aa83af798cb71",
@@ -573,8 +573,8 @@
       "bytes": 1337
     },
     "sources/tests/flash_guard_probe.py": {
-      "sha256": "b4e59e6cfbe6c95e99b6f733a7597043f8f394d4c10b0919fd92ab7c5372ada4",
-      "bytes": 1105
+      "sha256": "63176ac1021a4efec13729763c3d51062b00d6c40573ccdb2cb2cdf0fde754f1",
+      "bytes": 1116
     },
     "sources/tests/fma_differential.cpp": {
       "sha256": "790313bbd9110230d78d11d4fd81dcb1c1b40aa2ab703faccc2788a414482168",

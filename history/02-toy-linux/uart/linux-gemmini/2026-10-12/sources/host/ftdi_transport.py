@@ -1,4 +1,4 @@
-"""Windows UART B 的 D2XX 运输适配；关闭时恢复原延迟，不访问 JTAG A。"""
+"""Use Windows D2XX on UART B. Restore latency on close and leave JTAG A untouched."""
 
 import ctypes as c
 import time

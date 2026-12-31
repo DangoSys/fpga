@@ -1,4 +1,4 @@
-"""核验同步 RAM 与原寄存器路径逐周期等价，包括背压、绕回和中途复位。"""
+"""Check cycle equivalence of synchronous RAM and registers under backpressure, wraparound and mid-run reset."""
 
 import argparse
 import hashlib

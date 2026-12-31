@@ -1,4 +1,4 @@
-"""离线检查启动时撤销旧 PASS，失败时保存本轮状态。"""
+"""Check offline that startup invalidates a previous PASS and failures record the current run."""
 
 import json
 from pathlib import Path

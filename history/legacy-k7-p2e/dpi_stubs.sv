@@ -1,4 +1,4 @@
-// dpi_stubs.sv — DPI 仿真模块的综合空壳（全部只读，不参与电路逻辑）
+// dpi_stubs.sv — Read-only synthesis stubs for DPI simulation modules. They add no circuit logic.
 
 module CTraceDPI(
   input clock, input reset,

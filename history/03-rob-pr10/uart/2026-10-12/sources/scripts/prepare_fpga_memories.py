@@ -157,7 +157,7 @@ def main():
     parser.add_argument("emission", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--block-memory", action="append", default=[],
-                        help="明确将指定宏映射到 BRAM，包括 ROB 的浅层宽操作数 RAM")
+                        help="Map the specified macros to BRAM, including the shallow, wide ROB operand RAM.")
     args = parser.parse_args()
     raw = args.emission.read_bytes()
     rtl, metadata, config = unpack_emission(raw.decode())

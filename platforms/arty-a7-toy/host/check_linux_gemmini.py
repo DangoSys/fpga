@@ -1,4 +1,4 @@
-"""临时烧录已验证位流、完整读回标准镜像，运行 Linux/Gemmini 测试并归档证据。"""
+"""Temporarily load the verified bitstream, read back the full standard image, run Linux/Gemmini tests and archive the evidence."""
 
 import argparse
 import hashlib
@@ -41,9 +41,9 @@ def main():
     parser.add_argument("--vivado", type=Path, required=True)
     parser.add_argument("--port", default="COM5")
     parser.add_argument("--expected-bit-sha256", default=EXPECTED_BIT,
-                        help="重建 UART 位流后，填写已通过实现检查的位流 SHA256")
+                        help="SHA256 of the rebuilt UART bitstream after implementation checks pass")
     parser.add_argument("--loaded-run", type=Path,
-                        help="继续完整读回且已启动 Linux 的运行；逐个核验板上程序摘要")
+                        help="Resume after full readback and Linux boot. Verify each program digest on the board.")
     args = parser.parse_args()
     build = json.loads(args.build_result.read_text(encoding="utf-8"))
     if build["result"] != "PASS_BUILD_NOT_HARDWARE_TESTED":

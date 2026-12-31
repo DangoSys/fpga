@@ -1,4 +1,4 @@
-"""验证普通模式与 python -O 下四项预打包镜像校验均有效。"""
+"""Check that all four prebuilt image checks work in normal Python and under python -O."""
 
 import hashlib
 import json

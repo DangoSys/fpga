@@ -1,4 +1,4 @@
-"""从私有 SSH 配置连接，在新目录构建并下载镜像；不保存或输出凭据。"""
+"""Use private SSH settings to build in a fresh directory and download the image without logging or saving credentials."""
 
 import argparse
 import importlib.util
